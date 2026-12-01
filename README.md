@@ -8,6 +8,21 @@ from the Nature 2021 Supplementary Information with a numerical-parity workflow 
 - Reproduction and configuration: `docs/REPRODUCE.md`.
 - Status: Local CUDA smoke tests pass. Full-budget training on a 48 GB card has not been measured.
 
+## Repository layout
+
+| Path | Purpose |
+| --- | --- |
+| `src/mini_af2/` | Installable Python package for model, features, losses, training, inference and evaluation |
+| `scripts/` | Command-line entry points for training, inference and evaluation, plus maintenance scripts |
+| `data/` | Dataset download, preprocessing and split scripts |
+| `configs/` | Model, data, training-stage and evaluation settings |
+| `tests/` | Regression tests and small test fixtures |
+| `docs/` | Reproduction instructions |
+| `.github/workflows/` | CI checks |
+
+Run the commands below from the repository root. Dataset files and training outputs are created
+under `data_cache/` and `runs/`.
+
 ## Scope
 - Coordinate output covers the backbone (N, CA, C, O). Distogram and pseudo-beta use CA.
   OpenFold Atom37 and chi tables are available for geometry work. Full sidechain reconstruction
