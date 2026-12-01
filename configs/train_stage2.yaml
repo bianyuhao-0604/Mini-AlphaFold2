@@ -1,0 +1,15 @@
+stage: 2
+max_samples: 500000
+init_from: runs/stage1/latest.pt
+lr: 3.0e-4
+warmup_steps: 500
+seed: 20260301
+crop: 384
+batch_size: 1
+workers: 4
+nclust: 256
+nextra: 512
+recycle_train_range: [0, 1, 2]
+violation_ramp: false
+mask_threshold: 60        # design: tighten distill mask 50 -> 60
+out_dir: runs/stage2

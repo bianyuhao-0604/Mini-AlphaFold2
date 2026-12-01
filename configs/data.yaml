@@ -1,0 +1,39 @@
+# Data plan per design doc v2.4 §4 (paths/URLs are placeholders filled at M1).
+data:
+  base_dir: data_cache
+  ops:
+    endpoint: "s3://openproteindb/OPS/"          # fill with real OPS endpoint at M1
+    distill_clusters_target: 100000
+    filters: {msa_depth_min: 200, len_min: 200, len_max: 512}
+  pdb:
+    mirror: "https://files.rcsb.org/download/"
+    train_date_cutoff: "2020-12-31"
+    filters: {resolution_max_a: 9.0, single_aa_frac_max: 0.30, nmr: exclude, len_min: 16, len_max: 1024}
+  distill_mix_prob: 0.75
+  casp14:
+    target_list: data_cache/casp14_targets.txt   # official target list, PDB ids + sequences
+    search: {min_seq_id: 0.3, coverage: 0.7}
+  leakage:
+    linclust: {min_seq_id: 0.3, coverage: 0.7}
+    hash: {algo: blake2b128, xxh3_fast_path: true}
+    canonicalize: {uppercase: true, strip_gaps: true, strip_a3m_inserts: true}
+  val:
+    frozen_msa_manifest: data_cache/val_msa_manifest.jsonl   # per-chain source + db version
+    buckets: {deep_single: 100, deep_multi: 60, shallow_single: 56, shallow_multi: 40}
+    external_count: 3000
+pipeline:
+  l1_dir: data_cache/l1
+  l2_cache_dir: data_cache/l2
+  l2_enabled: false
+  max_msa_rows: 50000
+  crop_train: 256
+  crop_eval: 384
+  nclust: 128
+  nextra: 256
+  recycle_variants: 3
+  workers: 32
+dataloader:
+  batch_size: 8
+  accum_steps: 16
+  prefetch_factor: 4
+  pin_memory: true

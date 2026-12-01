@@ -1,0 +1,18 @@
+stage: 1
+max_samples: 5000000
+lr: 1.0e-3
+warmup_steps: 2000
+lr_decay_every_samples: 6400000
+lr_decay_factor: 0.95
+grad_clip_norm: 0.1
+seed: 20260201
+crop: 256
+batch_size: 2
+workers: 4
+recycle_train_range: [0, 1, 2]
+violation_ramp: true
+violation_ramp_start_frac: 0.6
+val_every_samples: 25000
+ckpt_every_samples: 100000
+ckpt_keep: 10
+out_dir: runs/stage1

@@ -1,0 +1,46 @@
+# Single source of truth for mini-af2 dims (design doc v2.4 §5).
+model:
+  c_s: 32
+  c_z: 64
+  c_m: 64
+  extra_evoformer_blocks: 2
+  main_evoformer_blocks: 8
+  msa_heads: 8            # scalar head_dim = c_m / msa_heads = 8
+  tri_heads: 4            # tri head_dim = c_z / tri_heads = 16
+  outer_product_hidden: 32   # design choice vs AF2 128 (CHANGELOG); chunked over rows
+  transition_factor: 1       # knob 1 widens x4
+  ipa:
+    blocks: 4
+    heads: 8
+    qk_points: 4
+    value_points: 8
+    scalar_head_dim: 4       # c_s / heads
+    pair_bias: true
+  recycling:
+    train_range: [0, 1, 2]
+    infer_iters: 2
+  heads:
+    distogram_bins: 64
+    distogram_min: 2.3125    # parity-gated (openfold constants)
+    distogram_max: 21.6875
+    plddt_bins: 50
+    masked_msa_classes: 22
+    exp_resolved_bins: 2
+  attn_chunk_sizes:
+    row_ms: 96               # chunk over MSA rows
+    col_ms: 64               # chunk over residues (column attention logits)
+    tri_attn: 32             # chunk over triangle query axis
+    outer_rows: 16           # chunk over residue rows in outer product
+  use_gradient_checkpointing: true
+loss:
+  fape_weight: 0.5
+  aux_weight: 0.5
+  dist_weight: 0.3
+  masked_msa_weight: 2.0
+  conf_weight: 0.01
+  exp_resolved_weight: 0.01
+  violation_weight: 1.0
+  violation_ramp_start_frac: 0.6   # w_vio 0 -> 1.0 linear ramp from this fraction of steps
+  fape_clamp: 10.0
+  bert_mask_rate: 0.15
+  conf: {candidate: A}            # dual-candidate per design v2.4 (M2 decides; A|B)

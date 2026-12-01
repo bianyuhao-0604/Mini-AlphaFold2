@@ -1,0 +1,25 @@
+[project]
+name = "mini-af2"
+version = "0.1.0"
+description = "MiniAlphaFold2: a ~2-4M param AlphaFold2 reimplementation trained on one RTX 4090 (research/portfolio)"
+requires-python = ">=3.9"
+dependencies = ["pyyaml>=5.4"]
+
+[project.optional-dependencies]
+train = ["torch>=2.1"]
+data = ["numpy>=1.24", "biopython>=1.81"]
+dev = ["pytest>=7.0", "ruff>=0.4"]
+
+[tool.pytest.ini_options]
+markers = ["slow: numerical parity tests against openfold (deselect with -m 'not slow')", "gpu: requires CUDA"]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+# E402 is deliberate: scripts/ and data/ insert src/ into sys.path before importing mini_af2,
+# so the module-level import of the package necessarily follows executable code.  Enabling the
+# rule makes the existing "# noqa: E402" markers meaningful instead of "unused directive".
+extend-select = ["E402"]

@@ -1,0 +1,10 @@
+stage: 0
+max_samples: 2000
+overfit_chain_ids: []
+lr: 1.0e-3
+warmup_steps: 100
+seed: 20260101
+crop: 256
+recycle_train_range: [0, 1, 2]
+violation_ramp: false
+out_dir: runs/stage0

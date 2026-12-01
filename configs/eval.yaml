@@ -1,0 +1,10 @@
+eval:
+  mode: aligned               # aligned | strict (demo excluded from main tables)
+  recycling_iters: 2
+  lddt: {ca_only: true, radius: 15.0, thresholds: [0.5, 1.0, 2.0, 4.0]}
+  buckets:
+    msa_depth: {deep_min: 200, shallow_min: 30}
+    grid: {deep_single: 100, deep_multi: 60, shallow_single: 56, shallow_multi: 40}
+    length_report_axis: 512
+  calibration: {plddt_bins: 10}
+  report: {msa_overlap_audit: true, split_frozen_vs_strict: true}
